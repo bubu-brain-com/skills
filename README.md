@@ -1,5 +1,6 @@
 # bubu-brain-com/skills
 [![Validate Agent Skills](https://github.com/bubu-brain-com/skills/actions/workflows/validate-skills.yml/badge.svg)](https://github.com/bubu-brain-com/skills/actions/workflows/validate-skills.yml)
+
 Curated, verifiable agent skills from the BUBU Brain project. Every skill follows the **PIA-mRNA architecture**: a small immutable core (`SKILL.md`) plus on-demand transcripts (`references/`), with per-version sha256/sha3-512 hashes in a lock file.
 
 ## Skill catalog

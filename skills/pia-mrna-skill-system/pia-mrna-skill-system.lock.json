@@ -1,0 +1,47 @@
+{
+  "skill": "pia-mrna-skill-system",
+  "activeVersion": "1.1.0-mrna",
+  "immutableCore": true,
+  "versions": {
+    "1.0.0-mrna": {
+      "createdAt": "2026-12-11T18:20:59Z",
+      "coreHash": "sha256:aae75daf035abf102d5016f89d0059a5de8225699b26f8c711ec9654df1d0ab2",
+      "coreSha3_512": "sha3-512:07c6a739fd7f8b2d52f61b90973fbb1448721b2bd22a2370ff5c815f75ace08ff9cf4dced56d7e461a726bec9e7e8948b165946323d8fc476448b6440bc9fe80",
+      "transcripts": {
+        "references/migrate.md": "sha256:4a4056d330561e73850c1c34a6167f3d60e90b43c22d1c7b762c1316a498a6fa",
+        "references/create.md": "sha256:58bbde6bcd0a16befba423d1cd51c8ca4082581781070a8523224380684297e3",
+        "references/verify.md": "sha256:ab40a278b101fa16a587350e4ea84fb0d57f65fee77748220f3ff3fc8fa90c32"
+      },
+      "updatedAt": "2026-12-11T18:27:23Z",
+      "piAnchor": "c2b21542c9dfeeda",
+      "anchored_to": {
+        "twig": 108,
+        "twigPos": 92,
+        "entryHash": "c2b21542c9dfeeda2f5e8e2ee0b4e31eaf23a7484d63ae5b28970e9c3689fcfc"
+      }
+    },
+    "1.1.0-mrna": {
+      "createdAt": "2026-12-11T18:32:03Z",
+      "piAnchor": "a6c19347b6d78a7b",
+      "anchored_to": {
+        "twig": 108,
+        "twigPos": 147,
+        "entryHash": "a6c19347b6d78a7b2336c8cf037a33ff0ac363a997dc4fd693e33bec0db7cd61"
+      },
+      "coreHash": "sha256:d2dd654d0106817360479341607ae26039330368dfa6ffd55fd6308bd92330e6",
+      "coreSha3_512": "sha3-512:5fd7adc54fae90770057343d307c1109bde7efddb4dc2e33e213a9152f07cf3395993f91c722404422a0d67beb77a682fd834bfd3f5f6abd459fa3c7fcf8a72d",
+      "transcripts": {
+        "references/migrate.md": "sha256:4a4056d330561e73850c1c34a6167f3d60e90b43c22d1c7b762c1316a498a6fa",
+        "references/create.md": "sha256:58bbde6bcd0a16befba423d1cd51c8ca4082581781070a8523224380684297e3",
+        "references/verify.md": "sha256:ab40a278b101fa16a587350e4ea84fb0d57f65fee77748220f3ff3fc8fa90c32"
+      }
+    }
+  },
+  "history": [
+    {
+      "version": "1.0.0-mrna",
+      "note": "superseded 19:36 — English unification + updated PDF release",
+      "lockedAt": "2026-12-11T19:36:00Z"
+    }
+  ]
+}

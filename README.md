@@ -15,12 +15,21 @@ Each skill directory contains `<name>.lock.json` — the single integrity regist
 
 ## Install
 
-```bash
-# OpenClaw / skills CLI (per skill)
-npx skills add bubu-brain-com/skills/<skill-name>
+### Quickstart (`skills` CLI — Claude Code, Cursor, OpenClaw, Codex)
 
-# Claude Code / Cursor: copy the skill folder into your skills directory
+```bash
+# Install all skills from this repository
+npx skills add bubu-brain-com/skills
+
+# Or install individual skills directly:
+npx skills add bubu-brain-com/skills --skill pia-mrna-skill-system
+npx skills add bubu-brain-com/skills --skill umem-rust-core-rest-api
+npx skills add bubu-brain-com/skills --skill bubu-data-mcp
 ```
+
+### Manual installation
+Copy any folder from `skills/<skill-name>` directly into your agent's local skills directory (e.g. `.claude/skills/`, `.cursor/skills/`, or `~/.openclaw/skills/`).
+
 
 ## Architecture principles
 

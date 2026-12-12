@@ -17,7 +17,7 @@ Each skill directory contains `<name>.lock.json` — the single integrity regist
 
 ## Ecosystem
 
-- **[bubu-brain-com/bubu-data](https://github.com)** — Self-hosted PHP/SQLite file vault and versioned repository manager for people and AI agents, with per-agent permissions and MCP access (used by `bubu-data-mcp`).
+- **[bubu-brain-com/bubu-data](https://github.com/bubu-brain-com/bubu-data)** — Self-hosted PHP/SQLite file vault and versioned repository manager for people and AI agents, with per-agent permissions and MCP access (used by `bubu-data-mcp`).
 - **[bubu-brain.com](https://bubu-brain.com)** — Project documentation and the self-hosted uMem memory server (used by `umem-rust-core-rest-api`).
 
 ## Install

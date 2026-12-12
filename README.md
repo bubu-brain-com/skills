@@ -13,8 +13,14 @@ To request a release, [open a GitHub issue](https://github.com/bubu-brain-com/sk
 | Package | Version | What you can do | What you need |
 | --- | --- | --- | --- |
 | [uMem REST API](skills/umem-rust-core-rest-api/SKILL.md) | 3.0.3-mrna | Save turns, search memory, expand a hit into a bounded time window and check ledger integrity. | Authorized access to a [BUBU Brain](https://bubu-brain.com/) uMem endpoint |
-| [BUBU DATA MCP](skills/bubu-data-mcp/SKILL.md) | 2.0.0-mrna | Browse a vault, upload files, work on branches and review changes over MCP. | **[BUBU DATA](https://github.com)** · [Server repository](https://github.com/bubu-brain-com/bubu-data) and an authorized MCP client |
+| [BUBU DATA MCP](skills/bubu-data-mcp/SKILL.md) | 2.0.0-mrna | Browse a vault, upload files, work on branches and review changes over MCP. | **[BUBU DATA server](https://github.com/bubu-brain-com/bubu-data)** and an authorized MCP client |
 | [PIA-mRNA Skill System](skills/pia-mrna-skill-system/SKILL.md) | 1.1.0-mrna | Create, migrate or audit a skill and its integrity file. | Local file access and a hashing tool for verification |
+
+## Connect the right service
+
+- **Memory** — [Start the Microstack](https://github.com/bubu-brain-com/bubu-brain#short-commands) and verify the [local REST connection](https://github.com/bubu-brain-com/bubu-brain/blob/main/REST_API.md) first. Use the internal token only on loopback. A remote gateway uses its own credentials.
+- **Files and repositories** — [Connect a DATA agent](https://github.com/bubu-brain-com/bubu-data/blob/main/docs/MCP-QUICKSTART.md) to your own /mcp.php endpoint and inspect its permissions.
+- **Skill authoring** — Start with [a local integrity review](skills/pia-mrna-skill-system/references/verify.md). No server is required.
 
 ## Quick start
 

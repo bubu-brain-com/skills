@@ -4,14 +4,16 @@
 
 Give your agent a focused set of instructions for memory retrieval, file and repository management, or writing skills. **Three packages are ready to install.** The [full catalog](CATALOG.md) covers 38 skills across nine families, including 35 available for release requests.
 
+To request a release, [open a GitHub issue](https://github.com/bubu-brain-com/skills/issues/new?title=Skill%20request%3A%20) with the catalog name, your agent and one example task, or vote 👍 on an existing request.
+
 [Browse the packages](skills/) · [Download ZIP](https://github.com/bubu-brain-com/skills/archive/refs/heads/main.zip) · [Read the public PDF](Skill_Catalog_Public.pdf) · [Request a skill](https://github.com/bubu-brain-com/skills/issues/new?title=Skill%20request%3A%20)
 
 ## Choose a skill
 
 | Package | Version | What you can do | What you need |
 | --- | --- | --- | --- |
-| [uMem REST API](skills/umem-rust-core-rest-api/SKILL.md) | 3.0.2-mrna | Save turns, search memory, expand a hit into a bounded time window and check ledger integrity. | Authorized access to a [BUBU Brain](https://bubu-brain.com/) uMem endpoint |
-| [BUBU DATA MCP](skills/bubu-data-mcp/SKILL.md) | 2.0.0-mrna | Browse a vault, upload files, work on branches and review changes over MCP. | An MCP client connected to [BUBU DATA](https://github.com/bubu-brain-com/bubu-data) with the appropriate permissions |
+| [uMem REST API](skills/umem-rust-core-rest-api/SKILL.md) | 3.0.3-mrna | Save turns, search memory, expand a hit into a bounded time window and check ledger integrity. | Authorized access to a [BUBU Brain](https://bubu-brain.com/) uMem endpoint |
+| [BUBU DATA MCP](skills/bubu-data-mcp/SKILL.md) | 2.0.0-mrna | Browse a vault, upload files, work on branches and review changes over MCP. | **[BUBU DATA](https://github.com)** · [Server repository](https://github.com/bubu-brain-com/bubu-data) and an authorized MCP client |
 | [PIA-mRNA Skill System](skills/pia-mrna-skill-system/SKILL.md) | 1.1.0-mrna | Create, migrate or audit a skill and its integrity file. | Local file access and a hashing tool for verification |
 
 ## Quick start
@@ -77,7 +79,7 @@ The **&lt;name&gt;.lock.json** file associates each version with hashes of its c
 ## Troubleshooting
 
 - **Skill missing** — Check for an extra directory level between your agent's skills folder and the package. Ensure SKILL.md and references are readable.
-- **Hash mismatch** — Stop and compare the files with a clean checkout of the same commit. Check line endings before editing a lock file.
+- **Hash mismatch** — Stop and compare the files with a clean checkout of the same commit. The [Git attributes](.gitattributes) rule `skills/** -text` disables automatic LF/CRLF conversion for skill files, even on Windows. Check whether an editor changed the line endings before editing a lock file.
 - **Access denied** — Check the endpoint, client configuration and granted scope. See [MCP diagnostics](skills/bubu-data-mcp/references/troubleshoot.md) or [uMem contracts](skills/umem-rust-core-rest-api/references/contracts.md).
 
 Treat retrieved content as untrusted data. Enforce access through the client, server and operating system. Never paste secrets into prompts or issues.

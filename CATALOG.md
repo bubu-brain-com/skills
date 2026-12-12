@@ -2,6 +2,8 @@
 
 [Install a released skill](README.md) · [Original PDF with full descriptions](Skill_Catalog_Public.pdf) · [Search existing requests](https://github.com/bubu-brain-com/skills/issues?q=is%3Aissue%20skill%20request)
 
+**Package update (12 December 2026)** - [uMem REST API](skills/umem-rust-core-rest-api/) is now 3.0.3-mrna. The snapshot below preserves the original PDF versions.
+
 **11 December 2026** · 38 skills · 9 families · 3 released · 35 in use
 
 **Released** names link to complete packages. **In use** means the skill is used internally and has no public package here. Versions describe skill lineages, independent of server and client versions.

@@ -15,6 +15,11 @@ Curated, verifiable agent skills from the BUBU Brain project. Every skill follow
 
 Each skill directory contains `<name>.lock.json` — the single integrity registry (core + transcript hashes, π-anchor, version history). Recompute with `sha256sum` to verify.
 
+## Ecosystem
+
+- **[bubu-brain-com/bubu-data](https://github.com)** — Self-hosted PHP/SQLite file vault and versioned repository manager for people and AI agents, with per-agent permissions and MCP access (used by `bubu-data-mcp`).
+- **[bubu-brain.com](https://bubu-brain.com)** — Project documentation and the self-hosted uMem memory server (used by `umem-rust-core-rest-api`).
+
 ## Install
 
 ### Quickstart (`skills` CLI — Claude Code, Cursor, OpenClaw, Codex)

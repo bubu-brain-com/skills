@@ -1,0 +1,3 @@
+skills/** -text
+*.pdf binary
+/*.md text eol=lf

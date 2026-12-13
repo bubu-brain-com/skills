@@ -79,9 +79,10 @@ After validation succeeds, copy the **entire package directory** from [skills/](
 
 | Ask your agent | Expected result |
 | --- | --- |
-| “Use PIA-mRNA to [verify](skills/pia-mrna-skill-system/references/verify.md) this skill. Report mismatches without editing files.” | A comparison of the active lock entry with the files on disk. |
-| “Use uMem to [find](skills/umem-rust-core-rest-api/references/read.md) the last release decision. Expand only the closest hit by 30 minutes on either side.” | A timestamped answer or an explicit indication that no match was found. |
-| “Use BUBU DATA to [list](skills/bubu-data-mcp/references/files-vault.md) the files in my authorized vault folder without downloading them.” | A scoped listing or a permission error. |
+| "Use BITE-to-ReBITE to [reconstruct](skills/bubu-brain-recall-workflow/references/bite-to-rebite.md) the Redis discussion from three weeks ago. Did we decide against Redis? If so, why? Separate verified facts, inferences and gaps." | A timeline with supporting messages, or a clear account of what remains unknown. |
+| "Use uMem to [find](skills/umem-rust-core-rest-api/references/read.md) the last release decision. Start one hour before the closest relevant hit and end 30 minutes after it (-1h / +30m). Flag incomplete coverage." | A timestamped decision with its source, or an explanation of what could not be verified. |
+| "Use BUBU DATA to [list](skills/bubu-data-mcp/references/files-vault.md) the files in my authorized vault folder without downloading them." | A scoped listing or a permission error. |
+| "Use PIA-mRNA to [verify](skills/pia-mrna-skill-system/references/verify.md) this skill. Report mismatches without editing files." | A comparison of the active lock entry with the files on disk. |
 
 ## How PIA-mRNA works
 

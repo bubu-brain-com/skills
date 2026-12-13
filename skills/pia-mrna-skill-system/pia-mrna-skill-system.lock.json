@@ -1,6 +1,6 @@
 {
   "skill": "pia-mrna-skill-system",
-  "activeVersion": "1.1.0-mrna",
+  "activeVersion": "1.2.0-mrna",
   "immutableCore": true,
   "versions": {
     "1.0.0-mrna": {
@@ -35,6 +35,24 @@
         "references/create.md": "sha256:58bbde6bcd0a16befba423d1cd51c8ca4082581781070a8523224380684297e3",
         "references/verify.md": "sha256:ab40a278b101fa16a587350e4ea84fb0d57f65fee77748220f3ff3fc8fa90c32"
       }
+    },
+    "1.2.0-mrna": {
+      "coreHash": "sha256:8d77029c42fe19cff87acec88cff68cfbfcfff4f13fcd90fb667863debe70919",
+      "coreSha3_512": "sha3-512:12b77435bea0580f97265b7587d86669170e9f9877a6ca25e895614e1ac97c1d38125f0a2ee0887be0695a7499cbd398a22157fcfd1b712701ab46232bbe17c2",
+      "piAnchor": "e66ce90fb8c18b93",
+      "transcripts": {
+        "references/anchor-derivation.md": "sha256:023fed22dd1f777a80b47ca811632cebdd8001a66388413830c4e331af4d1716",
+        "references/builder-cli.md": "sha256:1eef88d0b35043f799e0629c2b08004de7e782710e3f5f48ababc639b7617f29",
+        "references/create.md": "sha256:247c1ba16b570c3c48876f5fe625499e3063f7ee2eb554fa93127913f38d8db1",
+        "references/lock-formats.md": "sha256:68b83dc77683d915f9018f415cf5090facc4a6861edc89246d2cca080d49c61d",
+        "references/migrate.md": "sha256:e1e00bf238b24131e388167bbb596a4a048babdb2abc71073b77e8b21fa455b0",
+        "references/validation-gate.md": "sha256:c1a6d2ce75fee232dddef8c9abb2b68816f7f0b58bf3394a5d38f735100a44a6",
+        "references/verify.md": "sha256:9a4cfb61c7224423018e2f6f0a0bdcf8a833a7ad064585c3be88e0e94c2d762e"
+      },
+      "assets": {
+        "README.md": "sha256:6cc48439075616836344309cf177c533d683e87ade273c5b8823b67167cea9e5",
+        "scripts/package.py": "sha256:58456170c316605861f32f9fd1cb31fa8ba05c9627bcf339b095a432e8adcfcd"
+      }
     }
   },
   "history": [
@@ -42,6 +60,10 @@
       "version": "1.0.0-mrna",
       "note": "superseded 19:36 — English unification + updated PDF release",
       "lockedAt": "2026-12-11T19:36:00Z"
+    },
+    {
+      "version": "1.1.0-mrna",
+      "supersededBy": "1.2.0-mrna"
     }
   ]
 }

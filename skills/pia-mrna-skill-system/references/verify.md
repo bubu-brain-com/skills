@@ -1,24 +1,5 @@
-# Transcript: Verify & Lock Skill Integrity
+# Audit a package without changing it
 
-## Lock schema (`<name>.lock.json`)
-```json
-{
-  "skill": "<name>",
-  "activeVersion": "1.0.0",
-  "immutableCore": true,
-  "versions": {
-    "<version>": {
-      "createdAt": "<ISO-8601 UTC>",
-      "coreHash": "sha256:<64-hex>",
-      "coreSha3_512": "sha3-512:<128-hex>",
-      "transcripts": { "references/<file>.md": "sha256:<64-hex>" }
-    }
-  },
-  "history": []
-}
-```
+Use a trusted copy of the verifier. From the repository root run `python -B skills/pia-mrna-skill-system/scripts/package.py skills/pia-mrna-skill-system`. Substitute the final directory for another package using this format. No build flag is required. Check the exit code. This tool verifies this release format only. Use the repository validator for earlier packages.
 
-## Audit rules
-- Hash the exact UTF-8 bytes of `SKILL.md` and every file under `transcripts`.
-- Any hash mismatch against the active version **without** a version bump = integrity violation → restore the file or bump properly.
-- Intent table must reach every existing transcript (no orphans); transcripts list must match `references/` content.
+Compare the name and active version with the YAML. Recompute SHA-256 and SHA3-512 over final core bytes and SHA-256 over every guide and asset. Check the short anchor independently. Inspect undeclared files, private examples and instructions to perform external actions. Matching hashes do not authenticate the publisher. On drift, preserve the evidence and restore from a trusted source. Never regenerate a lock just to silence an audit.

@@ -2,9 +2,9 @@
 
 [Install a released skill](README.md) · [Original PDF with full descriptions](Skill_Catalog_Public.pdf) · [Search existing requests](https://github.com/bubu-brain-com/skills/issues?q=is%3Aissue%20skill%20request)
 
-**Package update (12 December 2026)** - [uMem REST API](skills/umem-rust-core-rest-api/) is now 3.0.3-mrna. The snapshot below preserves the original PDF versions.
+**13 December 2026** · 38 skills · 9 families · 4 released · 34 in use
 
-**11 December 2026** · 38 skills · 9 families · 3 released · 35 in use
+The PDF is a historical snapshot from 11 December. Use the table below for current public packages.
 
 **Released** names link to complete packages. **In use** means the skill is used internally and has no public package here. Versions describe skill lineages, independent of server and client versions.
 
@@ -18,8 +18,8 @@ Add a 👍 reaction to an existing request or [open a release request](https://g
 | Skill | Version | Status | Purpose |
 | --- | --- | --- | --- |
 | bubu_brain | 2.0.0-mrna | In Use | Long-term memory management |
-| bubu-brain-recall-workflow | 2.2.0-mrna | In Use | Time-first recall with bounded context |
-| [umem-rust-core-rest-api](skills/umem-rust-core-rest-api/) | 3.0.2-mrna | Released | Memory storage, retrieval and ledger checks via REST |
+| [bubu-brain-recall-workflow](skills/bubu-brain-recall-workflow/) | 2.3.1-mrna | Released | Time-first recall with bounded context |
+| [umem-rust-core-rest-api](skills/umem-rust-core-rest-api/) | 3.1.0-mrna | Released | Memory storage, retrieval and ledger checks via REST |
 | [bubu-data-mcp](skills/bubu-data-mcp/) | 2.0.0-mrna | Released | File vault and repository operations over MCP |
 | checkpoint | 1.0.0-mrna | In Use | Save a checkpoint for resuming work |
 
@@ -27,7 +27,7 @@ Add a 👍 reaction to an existing request or [open a release request](https://g
 
 | Skill | Version | Status | Purpose |
 | --- | --- | --- | --- |
-| [pia-mrna-skill-system](skills/pia-mrna-skill-system/) | 1.1.0-mrna | Released | Build, migrate and audit modular skills |
+| [pia-mrna-skill-system](skills/pia-mrna-skill-system/) | 1.2.0-mrna | Released | Build, migrate and audit modular skills |
 | skill-creator | 2.0.0-mrna | In Use | Author skills using the PIA-mRNA pattern |
 | test-mrna-skill | 2.0.0-mrna | In Use | Validate skills and test integrations |
 | suggest | 2.0.0-mrna | In Use | Recommend skills based on recurring patterns |

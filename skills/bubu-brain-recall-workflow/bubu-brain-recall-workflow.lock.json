@@ -1,0 +1,31 @@
+{
+  "skill": "bubu-brain-recall-workflow",
+  "versions": {
+    "2.3.1-mrna": {
+      "coreHash": "sha256:0a23e80f9a981699762c9cb0bd48a0989d7827b7a491ca33cf9769807f991519",
+      "coreSha3_512": "sha3-512:5d40141105e2bc4697fcf3ce34715aea410109dcf5b7e02a1713b7f4dd6b3642c605cb12f55f6c2e3fb7ba9a89c9557d90d45bed1ab0c3d100c7ea3a62a4a1d8",
+      "piAnchor": "e4eed977112b9d99",
+      "transcripts": {
+        "references/api-quickref.md": "sha256:8a2331075356134f073824527fbc4f61b79cb43a5d9f29a296aa51bbe24e8f1b",
+        "references/archive-anchor-rule.md": "sha256:ff4d3316c68402d4274dfbb9585a490e3538df58b4ec05f6e255024538c7858f",
+        "references/bite-to-rebite.md": "sha256:7328206f398ed71830335340aa07274f4506f6a8875b60f4fa0fba122b376d4f",
+        "references/deduplication.md": "sha256:4b03e39662bf1405181fe726d43629956fb16c9f499dd824d1a031b27d346ede",
+        "references/error-handling-framework.md": "sha256:e30dedd5afbb17a71bc4cb2d3ef68894acdb2de431cf1fd4dbc38fe2b4f8e71b",
+        "references/fallback-chain.md": "sha256:a2dde28e1a6cc7576ce92dc074a087e5b2019cdaed8c4b5dddbac09ea1e63f26",
+        "references/pi-anchor-verification.md": "sha256:d7cf319c8c032ac610ed0416180fe75d28146bc0d199562600fbe13a0d989901",
+        "references/query-patterns.md": "sha256:ca62619aeeb4314a9e3f1e74142300d3c9716bf52f1f3df42a6f0c1e381dff7b",
+        "references/result-classification-v2.md": "sha256:89d04631e12bee358484db33274d15ceb20d3c7c03912ba5ab7970cf13754d78",
+        "references/service-stack.md": "sha256:3d2ecdd5dc34e2fdfbab0e53bd1e6bcaffc2d6042f01e92ea70fbfb522721981",
+        "references/time-arm-neighborhood.md": "sha256:a66a1f5ac7676dc05e77be557a7324841234d87c7ebd13b5f544a2ead25e74a7",
+        "references/time-first-principle.md": "sha256:32088af3e7475829410d7c7c20e2eee800c41fc1c02ebe668b237b0c52d87a72",
+        "references/umem-api-complete.md": "sha256:70ace87832f0ba8f7075f16f5690d805d1a9b74975ff0a54a8941081ec333e25"
+      },
+      "assets": {
+        "README.md": "sha256:e89287400fc8471c0af0b5f84e12401d7f1edfaa98256b9234ff6597d9eb51a2"
+      }
+    }
+  },
+  "history": [],
+  "activeVersion": "2.3.1-mrna",
+  "immutableCore": true
+}

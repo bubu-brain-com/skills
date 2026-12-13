@@ -1,6 +1,6 @@
 {
   "skill": "umem-rust-core-rest-api",
-  "activeVersion": "3.0.3-mrna",
+  "activeVersion": "3.1.0-mrna",
   "immutableCore": true,
   "versions": {
     "2.2.0-mrna": {
@@ -75,6 +75,21 @@
         "references/write.md": "sha256:1cb354b3e364ef2ac747d909df8d091d281ff4877a022481cb88c2a62c824b66",
         "references/read.md": "sha256:cd559c86f4e03e52034f218d6372a21e2bf8ec09279234a1676b5b836dd7e179"
       }
+    },
+    "3.1.0-mrna": {
+      "coreHash": "sha256:1c07a8db5a2005709a2ffbb157708c6c8c674c4ad4c67ba4dd5c451f5386d0f3",
+      "coreSha3_512": "sha3-512:b510d46cf0c76c4f8510070574ebcd9de77f125c401845c38caeec56e756efbf78be62f4a0b2a5edcc04de9d3dace600ba94e7301240610494d41c45c224c420",
+      "piAnchor": "066f2de0412eebd8",
+      "transcripts": {
+        "references/contracts.md": "sha256:0bdb294a3e4fd73cd6ff880a80c12f9dbe803d3cde51931231aca451dfcbfffe",
+        "references/operations.md": "sha256:4604444da33ea12b9c63bbda592dd29147123290017b18b0702e376e976e4123",
+        "references/read.md": "sha256:4b244673e6b118ab1d43a8a43a53e7eba0aa4fa1b18768a5c2c3ea22a9791f57",
+        "references/time-routes.md": "sha256:2d784e2c8bc0bc47c688a4b5fd947294dee3a7a0f8cf0fc5016c26d520e14e2b",
+        "references/write.md": "sha256:be075bf49b90c870ae38a10141fde947b72afaa07c47f0de36ffdf90430c3a42"
+      },
+      "assets": {
+        "README.md": "sha256:9e96a99a4cd5bad0bf662dcebd7672110d2107ca01ca662efa24cebac7a017ea"
+      }
     }
   },
   "history": [
@@ -92,6 +107,10 @@
       "version": "3.0.2-mrna",
       "note": "Superseded by 3.0.3-mrna for routing and error handling clarifications.",
       "lockedAt": "2026-12-12T04:52:28Z"
+    },
+    {
+      "version": "3.0.3-mrna",
+      "supersededBy": "3.1.0-mrna"
     }
   ]
 }

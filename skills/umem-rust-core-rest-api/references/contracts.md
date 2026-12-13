@@ -1,20 +1,7 @@
-# Contracts — Setup & Two Search Paths
+# Configure access and scope
 
-## Connection setup
-- **Base URL:** `http://127.0.0.1:${UMEM_PORT:-PORT}`
-- **Tenant:** header `X-Tenant-ID: <tenant>` or `?tenant=<tenant>` (default `default`; regex `^[a-z0-9][0-9a-z_]{4,32}$`)
-- **Payload:** `Content-Type: application/json` on all POSTs
+Use only the configured, authorized service. Direct Microstack requests use the local loopback profile and X-UMEM-Internal-Token. Keep the internal token on that host. Never forward it to a gateway, proxy, redirect or log. A remote gateway uses trusted HTTPS and its own scoped credentials. X-Tenant-ID selects the tenant and does not grant access. Do not assume a default tenant, port or session. For MCP, the connection determines core access. Inspect the tools actually offered.
 
-## Two search paths (`GET /recall`)
-| Path | Trigger | Scope | Speed |
-|---|---|---|---|
-| **Window index** (default) | `q` without `full` | last ~5.000 messages (RAM) | fast |
-| **Full search index (FSI)** | `q` + `full=true` | entire history | fast warm, slow under delta writes |
+Check permissions and service identity first. A failed authentication, missing scope or incompatible schema requires a stop. Do not switch tenants or fall back to another store. Keep credentials outside examples and prompts.
 
-**Never combine** `full=true` with `from`/`to` — chronological windows need no search index; `from`/`to` only work with `q` present.
-
-## BITE-TO-REBITE in one line
-BITE = one semantic call (`q&full=false`) → REBITE = chronological windows around the anchor timestamp, same `q`, no `full`, stepped −30min/−1h/−2h/−5h. See `references/read.md`.
-
-## Session contract
-Sessions first (404 otherwise): `POST /session/start` → `POST /message` → `POST /session/end`. Details in `references/write.md`.
+Use GET without a body for reads and JSON with Content-Type application/json for writes. For recall, the recent index usually covers roughly 5,000 messages. The full search index can reach older authorized records. Query filters, result limits and permissions still apply. The local REST API, HTTPS gateway and MCP transport are separate contracts.

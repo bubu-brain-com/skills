@@ -1,21 +1,10 @@
-# Write — Append-Only Contract
+# Persist an authorized turn
 
-**Setup (loads standalone):** `$BASE=http://127.0.0.1:<port>` · header `X-Tenant-ID: <tenant>` (regex `^[a-z0-9][0-9a-z_]{4,32}$`) · `Content-Type: application/json` on all POSTs.
+Use the configured tenant headers and application/json. Here is a fictional sequence for an isolated test session. Generate fresh IDs per real event.
 
-## Endpoints
-1. **Start session (idempotent):** `POST /session/start` — body `{"sessionId":"<SID>", ...}`. Existing session → `{"success":true,"existed":true}` (not an error).
-2. **Write message:** `POST /message` — required: `sessionId` (else 404), `content` as **string** (else 400). Strongly recommended: `type` (`user|assistant|system|note`; weighted `user > assistant > thinking`), `idempotencyKey` (stable per logical message), `sourceId` (origin/turn id), `timestamp` (ISO-8601 UTC `Z`).
-   - Dedup: same `idempotencyKey` → HTTP 200 `"dedupByKey":true`.
-   - Reused `sourceId` with different content → **HTTP 409 `TURN_ID_CONFLICT`** (resend identical payload, or use a new turn id).
-3. **End session:** `POST /session/end` — body `{"sessionId":"<SID>","content":"<closing summary (required string)>"}`.
-4. **Checkpoint (session-scoped):** `POST /checkpoint` — body `{"sessionId":"<SID>","content":"<summary string>"}` (both required).
+1. POST /session/start with `{"sessionId":"orchid-01"}`. An existing session may be reused when authorized.
+2. POST /message with `{"sessionId":"orchid-01","type":"user","content":"Ship Friday","sourceId":"orchid-event-01","idempotencyKey":"orchid-write-01"}`. Keep content a string. Save the full returned entryHash, session and timestamp.
+3. If requested, POST /checkpoint with `{"sessionId":"orchid-01","content":"Release agreed"}`.
+4. POST /session/end with `{"sessionId":"orchid-01","content":"Decision recorded"}` only when finished.
 
-## Tenant header (all requests)
-`X-Tenant-ID: <tenant>` (default `default`; regex `^[a-z0-9][0-9a-z_]{4,32}$`, else 400 `INVALID_TENANT_ID`).
-
-## Snippet
-```bash
-curl -s -X POST "$BASE/session/start" -H 'Content-Type: application/json' -H "X-Tenant-ID: default" -d '{"sessionId":"<SID>"}'
-curl -s -X POST "$BASE/message" -H 'Content-Type: application/json' -H "X-Tenant-ID: default" \
-  -d '{"sessionId":"<SID>","idempotencyKey":"<KEY>","type":"user","content":"<string>","sourceId":"<SRC>"}'
-```
+On a timeout check the receipt before retrying the same payload. HTTP 200 with dedupByKey or duplicate can refer to an older record. A 409 means stop and compare IDs and content. Never evade a conflict by generating another ID for the same event. A correction is a new event. For 400 check required fields, for 404 check session state and route. Never write secrets.

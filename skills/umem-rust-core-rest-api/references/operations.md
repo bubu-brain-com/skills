@@ -1,29 +1,7 @@
-# Operations — State, Integrity, Maintenance
+# Inspect health and integrity
 
-**Setup (loads standalone):** `$BASE=http://127.0.0.1:<port>` · header `X-Tenant-ID: <tenant>` (regex `^[a-z0-9][0-9a-z_]{4,32}$`) · GETs without body, POSTs with `Content-Type: application/json`.
+Check supported GET routes with authorized credentials. Use /health for readiness, /stats for counters and /verify for ledger checks where authorized. If available, /merkle/root identifies a root at a point in time. Keep its scope and timestamp. Use /lookup with a full entryHash and includeMessage=true for a permitted record. Lookup alone does not establish ledger integrity.
 
-## Read-only state
-- `GET /health` · `GET /stats` · `GET /stats/perf` · `GET /license/info`
-- `GET /verify` (all twigs; expect `hashMismatches: 0`) · `GET /merkle/root`
-- `GET /sessions` · `GET /session/status?sessionId=…` · `GET /session/tail?sessionId=…&limit=10` · `GET /session/boundary/last?sessionId=…`
+On an integrity mismatch preserve the results, stop dependent operations and escalate to the operator. Do not rebuild automatically. A nonzero materialization counter needs investigation if persistent. A cold start or timeout is not proof of data loss. For 401 or 403 stop and check scope. Never silently retry a mutation.
 
-## Mutating operations
-- `POST /init` (idempotent tenant setup)
-- `POST /checkpoint` — body `{"sessionId":"<SID>","content":"<string>"}` (session-scoped)
-- `POST /rebuild-index` — body `{}` (hyphen in path!)
-- `POST /import` — body `{"messages":[…],"state":{…}}` — **replaces** the entire corpus, no merge
-- `DELETE /delete?entryHash=…` — logical delete (physical WORM remains; Merkle records it)
-
-## Operational rules
-- **Cold load:** after restart the window index builds lazily; early empty recalls are normal — do not spam restarts.
-- **WAL materialization:** small `unconfirmedMaterialized > 0` in `/stats` is harmless unless `/verify` fails.
-
-## Failure modes → action
-| Symptom | Cause | Fix |
-|---|---|---|
-| `400 content required (string)` | content missing/non-string | serialize client-side |
-| `400 INVALID_TENANT_ID` | tenant header/query regex mismatch | `^[a-z0-9][0-9a-z_]{4,32}$` |
-| `404 session not found` | unknown sessionId | `POST /session/start` first |
-| `400 sessionId required` / `content required` (checkpoint) | /checkpoint needs both fields | add `sessionId` + `content` |
-| `409 TURN_ID_CONFLICT` | sourceId reused w/ different content | resend identical or new turn id |
-| `hashMismatches > 0` | corpus inconsistency | `/rebuild-index`; never edit files |
+Maintenance is outside normal recall. Initialization, rebuilding and importing require separate authorization and recovery planning. Import may replace data. Never modify storage files directly.

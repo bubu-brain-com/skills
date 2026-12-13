@@ -1,34 +1,15 @@
-# Read Paths — Recall & BITE-TO-REBITE
+# Recall and expand a hit
 
-**Setup (loads standalone):** `$BASE=http://127.0.0.1:<port>` · header `X-Tenant-ID: <tenant>` · required param: `q` (alias `query`) — without `q`, `from/to` are inert.
+Choose the authorized tenant and optional session first. Keep that scope throughout. Use specific lexical terms and URL-encode parameters.
 
-## GET /recall parameters
-| Param | Effect |
-|---|---|
-| `q` (alias `query`) | required for filtering to behave (empty q → from/to ignored, most recent returned) |
-| `limit` | default 20 |
-| `sessionId` | session filter |
-| `type` | comma-separated filter (`user,assistant`) — others excluded |
-| `from`/`to` | epoch-ms OR ISO-8601; inclusive; one-sided ok; **only effective with `q`** |
-| `full` | `true` → FSI (entire history) |
+1. BITE with `GET /recall?q=Orchid&limit=5`. Omit full. Select a relevant record and retain its exact timestamp, complete entryHash, sessionId and source. If a historical topic yields zero matches, retry once with the same q and full=true without time bounds. Stop on zero. Honor any user restrictions on search range. Never treat a request failure as a miss.
+2. RE-BITE with the same q and filters, inclusive from and to, limit 50. Omit full under the public REST contract. Read forward 30 minutes and backward one hour. Below eight relevant unique hits widen the lookback to two hours and then five hours. Stop there. A historical anchor can fall outside this recent window. Report missing context instead of substituting unrelated recent material.
+3. For recent context, use an authorized time window if available to catch replies without the search terms. Reject out-of-range records. Deduplicate by full entryHash and sort by timestamp, then hash. Report incomplete coverage if count is below totalMatches or a cap is reached.
 
-**URL encoding:** `+` in ISO offsets = space in query — send UTC `Z` or `%2B` / `--data-urlencode`.
+For a 12:00 UTC anchor the initial retrospective request is:
 
-Response: `{count, totalMatches, query, sessionId, messages:[{content,type,timestamp,sessionId,entryHash,twigId,twigPos,from?,from_id?,model?,piAnchor?}]}`
-
-Also: `/search` (window fulltext), `/fuzzy` (tolerant), `/suggest` (autocomplete, min 2 chars).
-
-## BITE-TO-REBITE (canonical)
+```http
+GET /recall?q=Orchid&from=2026-01-02T11:00:00Z&to=2026-01-02T12:00:00Z&limit=50
 ```
-1) BITE    = ONE semantic call:  GET /recall?q=<TOPIC>&limit=5&full=false
-             → anchor timestamp (BITE-ts) from best hit.
-2) REBITE  = window reads around BITE-ts WITH the same query. Keep q. NO full.
-   RECENT:  GET /recall?q=<TOPIC>&from=<BITE-ts>&to=<BITE-ts+30min>&limit=50
-   RETRO:   GET /recall?q=<TOPIC>&from=<BITE-ts-1h>&to=<BITE-ts>&limit=50
-   STEPPED: <8 relevant hits → widen RETRO: -1h → -2h → -5h (defined steps,
-            never one giant window)
-3) MERGE   = RECENT + RETRO.
-```
-**Never:** dropping `q` in REBITE (`from/to` silently inert!); `full=true` in REBITE; giant single windows.
 
-**Fallback:** if BITE returns `count: 0` for a known historical topic (outside the ~5k window), run BITE **once** with `full=true` to find the anchor, then keep all REBITE steps without `full`.
+With MCP, use the exposed recall schema, typically query and session_id instead of q and sessionId. Do not send unsupported arguments. Report facts, inferences and gaps separately.

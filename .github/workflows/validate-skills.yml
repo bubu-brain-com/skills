@@ -20,3 +20,5 @@ jobs:
           python-version: '3.12'
       - name: Run deterministic skill validator
         run: python3 scripts/lint_skills.py .
+      - name: Test offline MCP recall profile schema preflight
+        run: python3 -B scripts/check_recall_profile.py --self-test

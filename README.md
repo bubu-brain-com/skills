@@ -19,6 +19,8 @@ To request a release, [open a GitHub issue](https://github.com/bubu-brain-com/sk
 
 Use [uMem](skills/umem-rust-core-rest-api/README.md) for individual API operations. Choose [BITE-to-ReBITE](skills/bubu-brain-recall-workflow/README.md) to investigate a decision across records. [PIA-mRNA](skills/pia-mrna-skill-system/README.md) builds and verifies modular instructions offline.
 
+Before a recall investigation, check the [connection and context capability profiles](RECALL-PROFILES.md). A keyword-filtered response is not a complete conversation, and a skill cannot grant tools or access the connection does not expose.
+
 ## Connect the right service
 
 - **Memory** — [Start the Microstack](https://github.com/bubu-brain-com/bubu-brain#quick-start) and verify the [local REST connection](https://github.com/bubu-brain-com/bubu-brain/blob/main/REST_API.md) first. Use the internal token only on loopback. A remote gateway uses its own credentials.

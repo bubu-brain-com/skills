@@ -30,3 +30,26 @@ Use a disposable test identity and synthetic records before adopting a new capab
 Existing versioned skill packages and their integrity files retain their published snapshot. Changes to package instructions or references require a new version, the documented PIA-mRNA integrity workflow, and validation; this profile guide is a separate documentation reference, not a newly installed skill release.
 
 See [BITE-to-ReBITE](skills/bubu-brain-recall-workflow/README.md), [uMem REST](skills/umem-rust-core-rest-api/README.md), [BUBU DATA](skills/bubu-data-mcp/SKILL.md) and [the native REST reference](https://github.com/bubu-brain-com/bubu-brain/blob/main/REST_API.md).
+
+
+## Offline MCP schema preflight
+
+For MCP-connected agents, use the repository-level [schema preflight](scripts/check_recall_profile.py) before selecting a capability profile. It is not part of an installed skill package. Collect every `tools/list` page from the **authorized fresh client**, then save a sanitized merged `tools` array (or JSON-RPC `result.tools`) with no remaining `nextCursor`. Do not export credentials, user records, or tool-call results.
+
+Create a private JSON mapping from the actual versioned schema. The following illustrates the mapping format with synthetic names; replace them with exact discovered operation and property names.
+
+```json
+{
+  "search": {"tool": "synthetic_search", "fields": {"query": "query", "session": "session_id", "from": "from", "to": "to", "limit": "limit"}},
+  "lookup": {"tool": "synthetic_lookup", "fields": {"hash": "entryHash", "session": "session_id"}}
+}
+```
+
+Run from the repository root with Python 3.10 or later:
+
+```sh
+python scripts/check_recall_profile.py catalog.json mapping.json
+python scripts/check_recall_profile.py --self-test
+```
+
+The optional `context` and `archive` mappings are described in the script. It accepts a deliberately conservative subset of direct primitive MCP input schemas and fails closed on unsupported or missing properties. Complete native coverage, semantic behavior and authorization are not established by a schema match: `production_ready` stays false until separate native, release-specific fixture checks and fresh-client acceptance have been completed. Do not treat lexical search as a complete time neighborhood or enable archive access based on schema shape alone.

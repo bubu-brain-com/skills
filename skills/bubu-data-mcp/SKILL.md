@@ -1,7 +1,7 @@
 ---
 name: bubu-data-mcp
-version: 2.0.0-mrna
-π-anchor: 0cf10e83d2d05646
+version: 2.0.1-mrna
+π-anchor: a20de6ad86918486
 description: |
   BUBU DATA MCP: file vault + native repositories at the configured DATA
   endpoint. Activate for: file list/read/upload, folders, branches, commits,

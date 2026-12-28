@@ -1,6 +1,6 @@
 {
   "skill": "bubu-data-mcp",
-  "activeVersion": "2.0.0-mrna",
+  "activeVersion": "2.0.1-mrna",
   "immutableCore": true,
   "versions": {
     "2.0.0-mrna": {
@@ -21,7 +21,26 @@
         "twigPos": 163,
         "entryHash": "0cf10e83d2d05646f162c230ddc110a0ee696afdfd23b63da5f106c7b9692d5a"
       }
+    },
+    "2.0.1-mrna": {
+      "coreHash": "sha256:d7c6e30f4470e446e5ca5bdc312cac98d2ba319679cffdf4992d6c90ed0302ef",
+      "coreSha3_512": "sha3-512:29cf7be617a6db910808bc0b7a8a4b41ffec85d4d445f2cb2ea354bbcdf292fa738e531ff0a5d9f40295d00c7cc733b6fa258a4601c5f6f7f59444091010033c",
+      "piAnchor": "a20de6ad86918486",
+      "transcripts": {
+        "references/auth-connection.md": "sha256:97cbdae8baa2a6bcc61737be02ad71226cbb99df3cd83b3cc39acd36ad513813",
+        "references/files-vault.md": "sha256:ccdeedd46b16b23ce53f90d33faff45b5f335e0c518181794a104ffd563506fe",
+        "references/repo-review-ops.md": "sha256:e805000872ebd191a4cb522473b49dfe06b1b8315771d54861b13cc0f56dcb9b",
+        "references/repo-workspace.md": "sha256:3970379d18dcf2dabdf71e25db67b91aa0c92b8cf30e4794ad9f40d621f46e29",
+        "references/troubleshoot.md": "sha256:7f3c998f667968b834fa62e2bfafda5fd8dae5acadf89bf631fa0d4d7aa5cff9",
+        "references/uploads-large.md": "sha256:8698a8a16fa2f16f2c8e74fbcaf7418f62a43f4ec5276984efbbff3ed4ed170b"
+      },
+      "assets": {}
     }
   },
-  "history": []
+  "history": [
+    {
+      "version": "2.0.0-mrna",
+      "supersededBy": "2.0.1-mrna"
+    }
+  ]
 }

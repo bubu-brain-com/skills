@@ -20,7 +20,7 @@ Add a 👍 reaction to an existing request or [open a release request](https://g
 | bubu_brain | 2.0.0-mrna | In Use | Long-term memory management |
 | [bubu-brain-recall-workflow](skills/bubu-brain-recall-workflow/) | 2.3.1-mrna | Released | Time-first recall with bounded context |
 | [umem-rust-core-rest-api](skills/umem-rust-core-rest-api/) | 3.1.0-mrna | Released | Memory storage, retrieval and ledger checks via REST |
-| [bubu-data-mcp](skills/bubu-data-mcp/) | 2.0.0-mrna | Released | File vault and repository operations over MCP |
+| [bubu-data-mcp](skills/bubu-data-mcp/) | 2.0.1-mrna | Released | File vault and repository operations over MCP |
 | checkpoint | 1.0.0-mrna | In Use | Save a checkpoint for resuming work |
 
 ## Skill System & Meta (PIA-mRNA)

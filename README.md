@@ -14,7 +14,7 @@ To request a release, [open a GitHub issue](https://github.com/bubu-brain-com/sk
 | --- | --- | --- | --- |
 | [BITE-to-ReBITE](skills/bubu-brain-recall-workflow/README.md) | 2.3.1-mrna | Trace a decision, inspect replies and flag missing evidence. | Authorized BUBU Brain read access |
 | [uMem REST API](skills/umem-rust-core-rest-api/SKILL.md) | 3.1.0-mrna | Save turns, search memory, expand a hit into a bounded time window and check ledger integrity. | Authorized access to a [BUBU Brain](https://bubu-brain.com/) uMem endpoint |
-| [BUBU DATA MCP](skills/bubu-data-mcp/SKILL.md) | 2.0.0-mrna | Browse a vault, upload files, work on branches and review changes over MCP. | **[BUBU DATA server](https://github.com/bubu-brain-com/bubu-data)** and an authorized MCP client |
+| [BUBU DATA MCP](skills/bubu-data-mcp/SKILL.md) | 2.0.1-mrna | Browse a vault, upload files, work on branches and review changes over MCP. | **[BUBU DATA server](https://github.com/bubu-brain-com/bubu-data)** and an authorized MCP client |
 | [PIA-mRNA Skill System](skills/pia-mrna-skill-system/SKILL.md) | 1.2.0-mrna | Create, migrate or audit a skill and its integrity file. | Local file access and a hashing tool for verification |
 
 Use [uMem](skills/umem-rust-core-rest-api/README.md) for individual API operations. Choose [BITE-to-ReBITE](skills/bubu-brain-recall-workflow/README.md) to investigate a decision across records. [PIA-mRNA](skills/pia-mrna-skill-system/README.md) builds and verifies modular instructions offline.
